@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Code Cottage</title>
+  <meta name="description" content="The Code Cottage is a professional software studio building quality Android and web applications.">
+  <link rel="canonical" href="https://www.codecottage.co.za/en/apps/milestone/">
+  
+  <meta property="og:site_name" content="The Code Cottage">
+  <meta property="og:title" content="The Code Cottage">
+  <meta property="og:description" content="The Code Cottage is a professional software studio building quality Android and web applications.">
+  <meta property="og:url" content="https://www.codecottage.co.za/en/apps/milestone/">
+  <meta property="og:type" content="website">
+  
   <link rel="stylesheet" href="/css/style.css">
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTNJJ9GERT"></script>
@@ -52,6 +61,7 @@
       <nav class="nav desktop-nav">
         <a href="/en/" class="nav-link ">Home</a>
         <a href="/en/software-studio/" class="nav-link ">Software Studio</a>
+        <a href="/en/blog/" class="nav-link ">Blog</a>
         <a href="/en/about/" class="nav-link ">About</a>
         <a href="/en/contact/" class="nav-link ">Contact</a>
       </nav>
@@ -78,6 +88,12 @@
         <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
       </svg>
       <span>Software Studio</span>
+    </a>
+    <a href="/en/blog/" class="drawer-link ">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+      </svg>
+      <span>Blog</span>
     </a>
     <a href="/en/about/" class="drawer-link ">
       <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
@@ -106,48 +122,21 @@
       <h2>Milestone: Time Tracker</h2>
     </div>
     
-    <p class="app-status app-status-internal-testing">
+    <p class="app-status app-status-closed-testing">
       <span class="app-status-label">Status:</span>
-      Internal Testing
+      Closed Testing
     </p>
     
-    <p style="font-size: 20px; color: var(--primary-color); font-weight: 500;">Track what matters. Don&#39;t dream it, be it!.</p>
+    <p style="font-size: 20px; color: var(--primary-color); font-weight: 500;">Track what matters to you. Challenge yourself. Don&#39;t dream it, be it!</p>
 
     <p style="margin-top: 24px;">Milestone gives you a flexible set of tracking cards, purpose built, that you organise into Journeys, named workspaces you can switch between, share, or archive. Whether you&#39;re tracking how long you spend on a hobby, building a daily habit, counting down to a big event, or logging your mood each day, Milestone has a card for it. Everything is stored locally on your device, and privacy controls let you hide sensitive cards with a single tap from prying eyes.</p>
 
     
-    
-    <div class="app-actions">
-      <button type="button" class="btn btn-secondary" data-dialog-open="tester-dialog">Testing Programme</button>
-      
-    </div>
-    
 
     
-    
-    <dialog id="tester-dialog" class="dialog" aria-labelledby="tester-dialog-title">
-      <button type="button" class="dialog-close" data-dialog-close aria-label="Close">&times;</button>
-      <h3 id="tester-dialog-title">Help us test Milestone</h3>
-      <p>Milestone is still in testing. Joining means you get to try new features first, and you help shape the app. Here is what to expect:</p>
-      <ul class="features-list">
-        
-        <li>You will install the app from Google Play using a private invite link, which is sent once your application is accepted.</li>
-        
-        <li>The app may have bugs, and features may change between versions.</li>
-        
-        <li>There is no formal support yet, and manuals and tutorials are still in the pipeline.</li>
-        
-        <li>You may receive occasional tester emails about the status of the project, new builds, and requests for feedback.</li>
-        
-        <li>You can leave the testing programme at any time.</li>
-        
-      </ul>
-      <div class="dialog-actions">
-        <a href="https://forms.gle/yHeGx53ngCH9wwG68" class="btn">Become a Tester</a>
-        <a href="https://forms.gle/mSMhr2Bb1wQMAra56" class="btn btn-secondary">Tester Feedback</a>
-        <a href="https://forms.gle/MTYku4sUdZowPPoh6" class="btn btn-secondary">Retire from Testing</a>
-      </div>
-    </dialog>
+    <div class="app-actions">
+      <a href="/en/testing-programme/" class="btn btn-secondary">Join the testing programme</a>
+    </div>
     
 
     <h3 style="margin-top: 32px;">Key Features:</h3>
@@ -171,7 +160,7 @@
       
       <li>Privacy mode — hide private cards with one tap; biometric lock support</li>
       
-      <li>Multilingual — English and Afrikaans supported</li>
+      <li>Multi  lingual — English and Afrikaans supported</li>
       
     </ul>
 
@@ -185,42 +174,34 @@
       <div class="carousel-track" tabindex="0" role="region" aria-label="Highlights">
         
         <figure class="carousel-slide">
-          <img src="/images/apps/milestone/highlights/cards.jpg" alt="Placeholder: Choose what to track.">
+          <img src="/images/apps/milestone/highlights/phone-asset-001.jpg" alt="The Cards tab showing activity, counter, achievement, mood and date cards">
           <figcaption>
             <strong>Cards</strong>
-            <span>Choose what to track.</span>
+            <span>Choose what to track: timers, counters, habits, moods and dates.</span>
           </figcaption>
         </figure>
         
         <figure class="carousel-slide">
-          <img src="/images/apps/milestone/highlights/02-activity.svg" alt="Placeholder: an Activity card" loading="lazy">
+          <img src="/images/apps/milestone/highlights/phone-asset-002.jpg" alt="The Milestones tab showing level progress for Guitarist Levels and Song Book" loading="lazy">
           <figcaption>
-            <strong>Time what matters</strong>
-            <span>Start and stop timers with full session history.</span>
+            <strong>Milestones</strong>
+            <span>Level up as you go, with progress towards your next achievement.</span>
           </figcaption>
         </figure>
         
         <figure class="carousel-slide">
-          <img src="/images/apps/milestone/highlights/03-countdown.svg" alt="Placeholder: a Date card" loading="lazy">
+          <img src="/images/apps/milestone/highlights/phone-asset-003.jpg" alt="The Select Metric dialog with display, period and duration format options" loading="lazy">
           <figcaption>
-            <strong>Count up or down</strong>
-            <span>Track milestones, anniversaries and deadlines.</span>
+            <strong>Choose your metrics</strong>
+            <span>Show a value as it is, as a percentage or as time remaining.</span>
           </figcaption>
         </figure>
         
         <figure class="carousel-slide">
-          <img src="/images/apps/milestone/highlights/04-habits.svg" alt="Placeholder: an Achievement card" loading="lazy">
+          <img src="/images/apps/milestone/highlights/phone-asset-004.jpg" alt="The Custom View editor showing value properties for a guitar journey dashboard" loading="lazy">
           <figcaption>
-            <strong>Build streaks</strong>
-            <span>Daily habit check-ins that keep you going.</span>
-          </figcaption>
-        </figure>
-        
-        <figure class="carousel-slide">
-          <img src="/images/apps/milestone/highlights/05-privacy.svg" alt="Placeholder: privacy mode" loading="lazy">
-          <figcaption>
-            <strong>Keep it private</strong>
-            <span>Hide sensitive cards with a single tap.</span>
+            <strong>Design your own views</strong>
+            <span>Build custom dashboards with a visual editor.</span>
           </figcaption>
         </figure>
         
@@ -239,10 +220,15 @@
   <footer class="footer">
   <div class="container">
     <p>© 2025 The Code Cottage. All rights reserved.</p>
-    <p class="build-version">Build: 15</p>
+    <p class="build-version">Build: 16</p>
   </div>
 </footer>
 
+
+  <dialog id="post-dialog" class="dialog post-dialog">
+    <button type="button" class="dialog-close" data-dialog-close aria-label="Close">&times;</button>
+    <div class="post" id="post-dialog-content"></div>
+  </dialog>
 
   <script src="/js/main.js"></script>
 </body>

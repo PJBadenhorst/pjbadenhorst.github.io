@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Code Cottage</title>
+  <meta name="description" content="The Code Cottage is a professional software studio building quality Android and web applications.">
+  <link rel="canonical" href="https://www.codecottage.co.za/en/privacy-policy/">
+  
+  <meta property="og:site_name" content="The Code Cottage">
+  <meta property="og:title" content="The Code Cottage">
+  <meta property="og:description" content="The Code Cottage is a professional software studio building quality Android and web applications.">
+  <meta property="og:url" content="https://www.codecottage.co.za/en/privacy-policy/">
+  <meta property="og:type" content="website">
+  
   <link rel="stylesheet" href="/css/style.css">
   <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KTNJJ9GERT"></script>
@@ -52,6 +61,7 @@
       <nav class="nav desktop-nav">
         <a href="/en/" class="nav-link ">Home</a>
         <a href="/en/software-studio/" class="nav-link ">Software Studio</a>
+        <a href="/en/blog/" class="nav-link ">Blog</a>
         <a href="/en/about/" class="nav-link ">About</a>
         <a href="/en/contact/" class="nav-link ">Contact</a>
       </nav>
@@ -78,6 +88,12 @@
         <path d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z"/>
       </svg>
       <span>Software Studio</span>
+    </a>
+    <a href="/en/blog/" class="drawer-link ">
+      <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
+      </svg>
+      <span>Blog</span>
     </a>
     <a href="/en/about/" class="drawer-link ">
       <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
@@ -168,11 +184,9 @@
       
       <li>If you email us, we keep your email address and message so that we can reply and, if needed, follow up.</li>
       
-      <li>If you apply to become a tester, give feedback, or ask to retire from testing, you do this through a Google Form. We receive the details you enter, for example your name and the email address linked to your Google Play account. Google processes the form under its own privacy policy.</li>
+      <li>To join our testing programme you join a Google Group and accept the invitation on Google Play. We do not collect tester email addresses ourselves. Google manages the group membership and the testing programme under its own privacy policy.</li>
       
-      <li>We use tester details to invite you to test, send you tester emails about the status of the project, new builds and feedback requests, and respond to what you tell us.</li>
-      
-      <li>When you retire from testing, we remove you from the tester list and stop sending tester emails. We delete your details unless the law requires us to keep them.</li>
+      <li>You can leave the testing programme at any time, on Google Play or by leaving the Google Group.</li>
       
     </ul>
     
@@ -196,7 +210,7 @@
     
     
     <h3 id="retention">How long we keep information</h3>
-    <p>We keep information only as long as we need it. Analytics data is kept for no longer than 14 months. Emails are kept while we are dealing with your request, and then deleted or archived. Tester details are kept while you are a tester. If you want your information deleted sooner, contact us.</p>
+    <p>We keep information only as long as we need it. Analytics data is kept for no longer than 14 months. Emails are kept while we are dealing with your request, and then deleted or archived. If you want your information deleted sooner, contact us.</p>
     
     
     <h3 id="security">Security</h3>
@@ -230,7 +244,7 @@
     
     
     <h3 id="changes">Changes to this policy</h3>
-    <p>We may update this policy as our apps or the law change. The new version will be posted on this page with a new &quot;Last updated&quot; date. If a change is significant, we will say so on our website or email testers.</p>
+    <p>We may update this policy as our apps or the law change. The new version will be posted on this page with a new &quot;Last updated&quot; date. If a change is significant, we will say so on our website.</p>
     
     
     <h3 id="contact">Contact us</h3>
@@ -245,10 +259,15 @@
   <footer class="footer">
   <div class="container">
     <p>© 2025 The Code Cottage. All rights reserved.</p>
-    <p class="build-version">Build: 15</p>
+    <p class="build-version">Build: 16</p>
   </div>
 </footer>
 
+
+  <dialog id="post-dialog" class="dialog post-dialog">
+    <button type="button" class="dialog-close" data-dialog-close aria-label="Close">&times;</button>
+    <div class="post" id="post-dialog-content"></div>
+  </dialog>
 
   <script src="/js/main.js"></script>
 </body>

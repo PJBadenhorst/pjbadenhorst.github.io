@@ -60,20 +60,49 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Dialogs: a [data-dialog-open="id"] button opens the <dialog id="id"> as a modal
-  document.querySelectorAll('[data-dialog-open]').forEach(function(opener) {
-    const dialog = document.getElementById(opener.dataset.dialogOpen);
-    if (!dialog || typeof dialog.showModal !== 'function') return;
+  // Posts: a normal link to /<lang>/posts/<slug>/ opens that post in a dialog. The link still
+  // works as a plain page (no JavaScript, new tab, shared link), and any failure falls back to it.
+  const postDialog = document.getElementById('post-dialog');
+  if (postDialog && typeof postDialog.showModal === 'function' && window.fetch && window.DOMParser) {
+    const postContent = document.getElementById('post-dialog-content');
 
-    opener.addEventListener('click', function() { dialog.showModal(); });
-    dialog.querySelectorAll('[data-dialog-close]').forEach(function(button) {
-      button.addEventListener('click', function() { dialog.close(); });
+    postDialog.querySelectorAll('[data-dialog-close]').forEach(function(button) {
+      button.addEventListener('click', function() { postDialog.close(); });
     });
-    // A click on the backdrop lands on the dialog element itself
-    dialog.addEventListener('click', function(e) {
-      if (e.target === dialog) dialog.close();
+    postDialog.addEventListener('click', function(e) {
+      if (e.target === postDialog) postDialog.close();
     });
-  });
+
+    function openPost(href) {
+      fetch(href)
+        .then(function(response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.text();
+        })
+        .then(function(html) {
+          const article = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-post]');
+          if (!article) throw new Error('No post found');
+          postContent.innerHTML = article.innerHTML;
+          postDialog.scrollTop = 0;
+          if (!postDialog.open) postDialog.showModal();
+        })
+        .catch(function() { window.location.href = href; });
+    }
+
+    document.addEventListener('click', function(e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link || (link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+
+      const url = new URL(link.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (!/^\/[a-z]{2}\/posts\/[^/]+\/?$/.test(url.pathname)) return;
+      if (url.pathname === window.location.pathname) return; // already reading this post
+
+      e.preventDefault();
+      openPost(url.href);
+    });
+  }
 
   // Highlights carousel (coverflow): the centred slide is full size, neighbours shrink and fade.
   // Adds arrows and dots to a plain scroll-snap strip.
