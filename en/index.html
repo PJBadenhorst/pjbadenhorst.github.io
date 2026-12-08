@@ -6,6 +6,9 @@
   <title>The Code Cottage</title>
   <meta name="description" content="The Code Cottage is a professional software studio building quality Android and web applications.">
   <link rel="canonical" href="https://www.codecottage.co.za/en/">
+  <link rel="icon" href="/images/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   
   <meta property="og:site_name" content="The Code Cottage">
   <meta property="og:title" content="The Code Cottage">
@@ -46,10 +49,12 @@
       </div>
 
       <div class="logo">
-        <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
-        </svg>
-        <h1>The Code Cottage</h1>
+        <a href="/en/" class="logo-link" aria-label="Home">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <h1>The Code Cottage</h1>
+        </a>
       </div>
 
       <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">
@@ -115,8 +120,15 @@
     
 <div class="content">
   <div class="hero">
-    <h2>Welcome to The Code Cottage</h2>
-    <p class="website">codecottage.co.za</p>
+    <div class="hero-text">
+      <h2>Welcome to The Code Cottage</h2>
+      <p class="website">codecottage.co.za</p>
+      <p class="tagline">Android and web apps, built with care.</p>
+      <div class="app-actions">
+        <a href="/en/testing-programme/" class="btn btn-outline-light">Join the testing programme</a>
+      </div>
+    </div>
+    <img src="/images/hero-lighthouse.svg" alt="" class="hero-art" width="420" height="420">
   </div>
 
   <section class="section">
@@ -132,12 +144,9 @@
       </a>
       
     </div>
-    <div class="app-actions">
-      <a href="/en/testing-programme/" class="btn btn-secondary">Join the testing programme</a>
-    </div>
   </section>
 
-  <section class="section">
+  <section class="section section-tint">
     <h2>Our Services</h2>
     <div class="services-grid">
       
@@ -155,7 +164,7 @@
   <footer class="footer">
   <div class="container">
     <p>© 2025 The Code Cottage. All rights reserved.</p>
-    <p class="build-version">Build: 17</p>
+    <p class="build-version">Build: 18</p>
   </div>
 </footer>
 
