@@ -951,7 +951,7 @@ ul.features-list li::before, ul.amenities-list li::before {
 }
 
 @media (max-width: 349px) {
-  .logo h1 {
+  .header .logo h1 {
     font-size: 16px;
   }
 
