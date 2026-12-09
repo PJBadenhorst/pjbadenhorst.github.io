@@ -60,7 +60,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 
-  // Posts: a normal link to /<lang>/posts/<slug>/ opens that post in a dialog. The link still
+  // Dialog pages: a normal link to a post (/<lang>/posts/<slug>/), the privacy policy (/<lang>/privacy-policy/)
+  // or an app's policy (/<lang>/apps/<slug>/privacy/)
+  // opens it in a dialog. The link still
   // works as a plain page (no JavaScript, new tab, shared link), and any failure falls back to it.
   const postDialog = document.getElementById('post-dialog');
   if (postDialog && typeof postDialog.showModal === 'function' && window.fetch && window.DOMParser) {
@@ -73,15 +75,16 @@ document.addEventListener('DOMContentLoaded', function() {
       if (e.target === postDialog) postDialog.close();
     });
 
-    function openPost(href) {
+    function openPage(href) {
       fetch(href)
         .then(function(response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.text();
         })
         .then(function(html) {
-          const article = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-post]');
-          if (!article) throw new Error('No post found');
+          const article = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-dialog-page]');
+          if (!article) throw new Error('No page content found');
+          postContent.className = article.getAttribute('data-dialog-class') || 'post';
           postContent.innerHTML = article.innerHTML;
           postDialog.scrollTop = 0;
           if (!postDialog.open) postDialog.showModal();
@@ -96,11 +99,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
       const url = new URL(link.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (!/^\/[a-z]{2}\/posts\/[^/]+\/?$/.test(url.pathname)) return;
-      if (url.pathname === window.location.pathname) return; // already reading this post
+      if (!/^\/[a-z]{2}\/(posts\/[^/]+|privacy-policy|apps\/[^/]+\/privacy)\/?$/.test(url.pathname)) return;
+      if (url.pathname === window.location.pathname) return; // already reading this page
 
       e.preventDefault();
-      openPost(url.href);
+      openPage(url.href);
     });
   }
 
