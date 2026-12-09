@@ -10,9 +10,6 @@
     <loc>https://www.codecottage.co.za/en/contact/</loc>
   </url>
   <url>
-    <loc>https://www.codecottage.co.za/en/</loc>
-  </url>
-  <url>
     <loc>https://www.codecottage.co.za/en/software-studio/</loc>
   </url>
   <url>
@@ -27,5 +24,8 @@
   </url>
   <url>
     <loc>https://www.codecottage.co.za/en/testing-programme/</loc>
+  </url>
+  <url>
+    <loc>https://www.codecottage.co.za/en/</loc>
   </url>
 </urlset>

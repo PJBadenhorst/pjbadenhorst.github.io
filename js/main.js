@@ -186,3 +186,28 @@ document.addEventListener('DOMContentLoaded', function() {
     update();
   });
 });
+
+// Background watermark parallax: the emblem scrolls at half the speed of the page.
+// Progressive enhancement: without JavaScript (or with reduced motion) the CSS fallback applies.
+(function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const root = document.documentElement;
+  const SPEED = 0.5;       // 1 = same speed as the page, 0 = pinned
+  let ticking = false;
+
+  function apply() {
+    root.style.setProperty('--bg-shift', (window.scrollY * SPEED).toFixed(1) + 'px');
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(apply);
+    }
+  }, { passive: true });
+
+  root.classList.add('parallax');
+  apply();
+})();

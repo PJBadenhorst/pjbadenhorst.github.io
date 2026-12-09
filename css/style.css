@@ -27,6 +27,30 @@ body {
   line-height: 1.6;
   color: var(--text-dark);
   background-color: var(--white);
+  position: relative;
+}
+
+/* Faint emblem watermark: full width, shown once from the top, scrolls with the page, never tiles */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/bg-watermark.webp") no-repeat center top / 100% auto;
+}
+
+/* With JavaScript: pin the layer and let the script move it at half the page's scroll speed */
+.parallax body::before {
+  position: fixed;
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 973 / 1150;
+  background-size: 100% 100%;
+  transform: translate3d(0, calc(var(--bg-shift, 0px) * -1), 0);
+  will-change: transform;
 }
 
 .container {
